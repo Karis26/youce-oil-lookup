@@ -1,0 +1,42 @@
+{
+  "name": "youce-oil-lookup",
+  "displayName": "油册（Youce）全能润滑油专家技能：PDS 参数查询 · 设备选油顾问 · 工厂用油审计 · 行业雷达解读",
+  "title": "油册全能润滑油助手（四合一整合版）",
+  "version": "v6.0",
+  "builtAt": "2026-12-07T16:30:36Z",
+  "apiBaseBaked": "https://kyouce.com/api/v1",
+  "capabilities": [
+    "【设备选油与 500 问直搜】设备/部件/温度工况匹配 310 篇多行业选油百科与 500 问标准答案库，附混油红线及 3–5 款同级多品牌真实产品",
+    "【工厂用油审计与 8 大工程计算】读取设备清单（CSV/文本）归并精简核心油品，内置 ASTM D341 粘温推算、ASTM D7152 双粘度掺混比例推算、6×6 润滑脂/基础油混油相容判定与在用油化验单体检",
+    "【参数查询与口语模糊容错】13 大品牌 2,884 款公开 PDS 参数检索（389 款原表核验标杆）、中英俗称与连字符模糊容错、54 项 OEM 官方认证（Approvals）反查与 2–4 款并排对照",
+    "【企业平替与 3D 维修百科】70 篇进口 OEM 原厂油合规平替、100 篇故障排障 SOP、148 款车型/新能源/摩托/重卡/挖机加注量、46 台全实景 CC0 3D 部件映射与 TCO 算账",
+    "【行业雷达与 MCP 只读资源】近半年中英润滑油动态详报、新标准全库影响扫描，以及 5 项标准 MCP Resources（粘度基准/俗称词典/相容矩阵/品牌总览/双轨标准）"
+  ],
+  "entry": "python3 scripts/youce_cli.py advise \"挖掘机 液压系统 冬季 -20℃\"",
+  "platforms": [
+    "WorkBuddy",
+    "ClawHub",
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "Antigravity",
+    "OpenClaw",
+    "MCP",
+    "豆包/扣子/Dify（OpenAPI）"
+  ],
+  "contact": "karis26@163.com",
+  "files": [
+    "youce-oil-lookup/README.md",
+    "youce-oil-lookup/SKILL.md",
+    "youce-oil-lookup/platforms/doubao_coze_prompt.md",
+    "youce-oil-lookup/references/output-templates.md",
+    "youce-oil-lookup/references/sample_plant.csv",
+    "youce-oil-lookup/scripts/advisor.py",
+    "youce-oil-lookup/scripts/audit.py",
+    "youce-oil-lookup/scripts/fetch_article.py",
+    "youce-oil-lookup/scripts/youce_analyst.py",
+    "youce-oil-lookup/scripts/youce_cli.py",
+    "youce-oil-lookup/scripts/youce_engine.py",
+    "youce-oil-lookup/scripts/youce_mcp_server.py"
+  ]
+}
