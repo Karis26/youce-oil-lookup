@@ -1,0 +1,46 @@
+{
+  "serverInfo": {
+    "name": "youce-oil-lookup",
+    "title": "油册（Youce）润滑油原厂公开 PDS 参数与选型 MCP",
+    "version": "8.1.0",
+    "description": "独立中立润滑油原厂公开 PDS 参数库（13 大品牌 2884 款车用与工业油品、70 篇进口 OEM 平替、310 篇设备百科、100 篇排障 SOP 与 4 小时行业雷达）。不打分、不排名、不售油。",
+    "websiteUrl": "https://kyouce.com/",
+    "repositoryUrl": "https://github.com/Karis26/youce-oil-lookup"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://kyouce.com/mcp"
+  },
+  "authentication": {
+    "type": "none",
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false,
+      "count": 12
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false,
+      "count": 5
+    },
+    "prompts": {
+      "listChanged": false,
+      "count": 3
+    }
+  },
+  "discovery": {
+    "llmsTxt": "https://kyouce.com/llms.txt",
+    "llmsFullTxt": "https://kyouce.com/llms-full.txt",
+    "openapi": "https://kyouce.com/api/v1/openapi.json",
+    "markdownIndex": "https://kyouce.com/md/index.md",
+    "rssFeed": "https://kyouce.com/feed.xml",
+    "skillRepo": "https://github.com/Karis26/youce-oil-lookup"
+  },
+  "publisher": {
+    "name": "油册（Youce）",
+    "founder": "油二代K少",
+    "neutralityPolicy": "所有理化指标取自品牌公开产品数据表（PDS/TDS），严禁编造缺失参数；严格区分官方正式认证（Approvals）与宣称满足（Meets）；不打分、不排名、不卖油。"
+  }
+}

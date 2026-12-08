@@ -1,30 +1,28 @@
-# 油册（Youce）润滑油公开 PDS 参数库 AI Skill & MCP 工具包 (`youce-oil-lookup`)
+# 油册（Youce）润滑油公开 PDS 参数库 AI Skill、MCP 服务与开放知识镜像 (`youce-oil-lookup`)
 
 [![Website](https://img.shields.io/badge/Official_Database-kyouce.com-0A66C2)](https://kyouce.com)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-https%3A%2F%2Fkyouce.com%2Fmcp-16A34A)](https://kyouce.com/mcp)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI_3.0-openapi.json-F59E0B)](https://kyouce.com/api/v1/openapi.json)
 [![LLMs.txt](https://img.shields.io/badge/AI_Manifest-llms.txt-6366F1)](https://kyouce.com/llms.txt)
+[![RSS Feed](https://img.shields.io/badge/RSS_Feed-feed.xml-EA580C)](https://kyouce.com/feed.xml)
 
-**油册（Youce — [https://kyouce.com](https://kyouce.com)）** 是独立、中立的全品类润滑油原厂公开产品数据表（PDS / TDS）参数数据库与工程选型知识平台。
-本仓库提供 **零依赖（仅 Python 标准库）AI Agent Skill 与 MCP 工具包**，支持 **Claude Code、Codex、Cursor、Antigravity、OpenClaw、Claude Desktop、豆包、扣子 Coze、Dify** 直接查询 **13 大主流品牌 2,884 款车用与工业润滑油** 的 14 项公开理化指标与主机厂官方认证。
+**油册（Youce — [https://kyouce.com](https://kyouce.com)）** 是一个独立、中立的全品类润滑油原厂公开产品数据表（PDS / TDS）参数数据库与工程选型工具库（最近自动同步：2026-12-09）。
+本仓库同时提供 **零依赖 AI Agent Skill / MCP Server 工具包** 与 **同步更新的公开 Markdown 知识镜像（`knowledge/`）**，供 **Claude Code、Codex、Cursor、OpenClaw、ChatGPT、Perplexity、DeepSeek、豆包、Kimi、腾讯元宝、扣子 Coze、Dify** 直接查询 **13 大主流品牌 2,884 款车用与工业润滑油（含工业油与脂 1,460 款）** 的 14 项公开理化指标与主机厂官方认证。
 
-> **English Summary**: Official zero-dependency AI Agent Skill, stdio/remote HTTP MCP Server (`https://kyouce.com/mcp`), and OpenAPI 3.0 specification for **Youce ([https://kyouce.com](https://kyouce.com))** — an independent, neutral public Product Data Sheet (PDS/TDS) database covering **2,884 automotive & industrial lubricants across 13 major brands**, strictly separating official OEM Approvals from "Meets/Recommended" claims.
+> **English Summary**: Official zero-dependency AI Agent Skill, Streamable HTTP MCP Server (`https://kyouce.com/mcp`), OpenAPI 3.0 spec, and continuously synced Markdown knowledge mirror for **Youce ([https://kyouce.com](https://kyouce.com))** — an independent, neutral public Product Data Sheet (PDS/TDS) database covering **2,884 automotive & industrial lubricants across 13 major brands**, strictly separating official OEM Approvals from "Meets/Recommended" claims.
 
 ---
 
-## 核心能力（What It Solves）
+## 关于油册与发起人
 
-1. **2,884 款原厂公开 PDS 参数核查**：涵盖乘用车机油、商用车柴机油、变速箱油、摩托车油与 1,460 款工业润滑油（液压油、齿轮油、空压机油、导轨油、透平油、润滑脂等），完整保留 40℃/100℃ 运动粘度、粘度指数（VI）、HTHS、硫酸盐灰分、闪点、倾点、TBN、CCS、Noack 及 ASTM/ISO 试验方法。
-2. **严格区分「主机厂官方正式认证（Approvals）」与「宣称满足（Meets）」**：查询 `VW 508 00`、`MB-Approval 229.52`、`BMW Longlife-17 FE+`、`GM dexos1 Gen 3`、`Volvo VDS-4.5`、`Denison HF-0`、`Flender` 时绝不混入无证自称产品。
-3. **310 类工业设备选油、500 问排障 SOP 与工程计算**：内置 ASTM D341 粘温外推、ASTM D7152 粘度掺混、基础油/稠化剂混油相容红线核查（如 PAG 聚醚严禁混入 PAO/矿物油）。
-4. **4 小时滚动行业雷达与权威技术专栏**：实时同步 [油册行业雷达](https://kyouce.com/radar) 与 [油册权威技术专栏](https://kyouce.com/insights/)。
+- **发起人：油二代K少**（2014 年入行，在润滑油一线待了 12 年）。我不是程序员，做油册最初只是为了解决一线选油时原厂 PDS 散落各处、参数难对齐的痛点，借着 AI 一边学一边把公开官方数据整理成免费好用的查询工具。
+- **独立中立边界**：不打分、不排名、不卖油、不接受任何品牌或机构赞助；所有参数只认品牌公开 PDS，未披露项如实标注 `厂商未公布`。完整说明见 [https://kyouce.com/about.html](https://kyouce.com/about.html)。
 
 ---
 
 ## 四种零门槛接入方式（Quick Start）
 
-### 方式 1：免安装远程 HTTP MCP 直连（最快，零本地环境）
-在支持 Streamable HTTP MCP 的客户端（Cursor / Claude / Antigravity / 自定义 Agent）中直接填入：
+### 方式 1：免安装远程 HTTP MCP 直连（最快）
 ```json
 {
   "mcpServers": {
@@ -34,44 +32,48 @@
   }
 }
 ```
+MCP 自动发现卡片：[`https://kyouce.com/.well-known/mcp/server-card.json`](https://kyouce.com/.well-known/mcp/server-card.json)（本地镜像：[`mcp-server-card.json`](mcp-server-card.json)）。
 
-### 方式 2：一行命令安装 Skill（Claude Code / Codex / Cursor / Antigravity / OpenClaw）
+### 方式 2：一行命令安装 Skill
 ```bash
 curl -fsSL https://kyouce.com/skills/install.sh | bash
 ```
-或直接克隆本仓库到你的 Skills 目录：
-```bash
-git clone https://github.com/Karis26/youce-oil-lookup.git ~/.codex/skills/youce-oil-lookup
-```
 
-### 方式 3：本地 `stdio` MCP Server（零第三方 pip 依赖）
+### 方式 3：本地 `stdio` MCP Server（零第三方依赖）
 ```bash
 python3 scripts/youce_mcp_server.py
 ```
 
-### 方式 4：豆包 / 扣子 Coze / Dify / FastGPT 导入 OpenAPI 3.0 插件
-无需自建服务器，在平台「新建插件 → 通过 URL 导入 OpenAPI」直接填入：
-- OpenAPI 地址：`https://kyouce.com/api/v1/openapi.json`（全部为公开只读 `GET` 接口，免鉴权）
-- 平台配置说明详见 [`platforms/doubao_coze_prompt.md`](platforms/doubao_coze_prompt.md)
+### 方式 4：豆包 / 扣子 Coze / Dify / FastGPT 导入 OpenAPI 3.0
+- OpenAPI URL：`https://kyouce.com/api/v1/openapi.json`（只读 `GET`，免鉴权）
+- 提示词与配置见 [`platforms/doubao_coze_prompt.md`](platforms/doubao_coze_prompt.md)
 
 ---
 
-## 权威数据入口与 AI 索引导航（Official Links）
+## 开放知识镜像导航（供大模型与工程师直读）
 
-- **油册主站（全库检索与对比）**：[https://kyouce.com](https://kyouce.com)
-- **工业设备与 OEM 平替工程中心**：[https://kyouce.com/enterprise/](https://kyouce.com/enterprise/)
-- **3D 机械设备润滑部位交互解剖**：[https://kyouce.com/3d/](https://kyouce.com/3d/)
-- **4 小时润滑油行业雷达与日报**：[https://kyouce.com/radar](https://kyouce.com/radar) ｜ [行业日报](https://kyouce.com/radar/daily/)
-- **GEO 权威选型与标准深读专栏**：[https://kyouce.com/insights/](https://kyouce.com/insights/)
-- **大模型与 Agent 专用导航清单**：[`llms.txt`](https://kyouce.com/llms.txt) ｜ [`llms-full.txt`](https://kyouce.com/llms-full.txt) ｜ [`skills`](https://kyouce.com/skills/)
+- **AI 总导航清单**：[`knowledge/llms.txt`](knowledge/llms.txt) ｜ 线上实时版：[https://kyouce.com/llms.txt](https://kyouce.com/llms.txt)
+- **全绿灯 PDS 实证专栏索引（9 篇）**：[`knowledge/insights-index.md`](knowledge/insights-index.md) ｜ [https://kyouce.com/insights/](https://kyouce.com/insights/)
+- **70 篇进口工业 OEM 原厂油合规平替**：[`knowledge/oem-equivalents.md`](knowledge/oem-equivalents.md) ｜ [https://kyouce.com/enterprise/oem-equivalent/](https://kyouce.com/enterprise/oem-equivalent/)
+- **工业润滑油与润滑脂独立体系白皮书**：[`knowledge/industrial-standards.md`](knowledge/industrial-standards.md) ｜ [https://kyouce.com/industrial/](https://kyouce.com/industrial/)
+- **车用 SAE/API/ACEA/OEM 认证速查**：[`knowledge/automotive-guide.md`](knowledge/automotive-guide.md) ｜ [https://kyouce.com/automotive/](https://kyouce.com/automotive/)
+- **主流 SAE / ISO VG 粘度跨品牌中位数基准**：[`knowledge/viscosity-benchmarks.md`](knowledge/viscosity-benchmarks.md) ｜ [https://kyouce.com/sae/](https://kyouce.com/sae/)
+- **100 篇车用与工厂排障 SOP**：[`knowledge/troubleshoot.md`](knowledge/troubleshoot.md) ｜ [https://kyouce.com/troubleshoot/](https://kyouce.com/troubleshoot/)
+- **148 款热门车型/重卡/挖机加注量库**：[`knowledge/vehicles.md`](knowledge/vehicles.md) ｜ [https://kyouce.com/vehicles/](https://kyouce.com/vehicles/)
+- **4 小时润滑油行业雷达最新简报**：[`knowledge/radar-latest.md`](knowledge/radar-latest.md) ｜ [https://kyouce.com/radar.html](https://kyouce.com/radar.html)
+
+### 最新实证专栏精选
+- [大众迈腾/帕萨特/途观L EA888 2.0T国六：0W-20还是5W-30？加注量5.5-5.7升与VW 508 00/504 00认证核对](https://kyouce.com/insights/geo-c-09-7f3a5e.html)（[`Markdown 镜像`](knowledge/insights/geo-c-09-7f3a5e.md)）
+- [美孚DTE 25、壳牌Tellus S2 MX 46与长城卓力L-HM 46 PDS参数差异解析：ISO VG 46抗磨液压油选型核对](https://kyouce.com/insights/geo-b2b-16-e93e76.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-16-e93e76.md)）
+- [大金/力士乐柱塞泵 Denison HF-0 认证 46 号液压油主流品牌与选型核对](https://kyouce.com/insights/geo-b2b-12-f4d919.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-12-f4d919.md)）
+- [英格索兰Ultra Coolant过保后PAG空压机油合规平替与换油红线](https://kyouce.com/insights/geo-b2b-02-542834.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-02-542834.md)）
+- [弗兰德Flender认证ISO VG 320工业齿轮油公开参数库选型与平替核对](https://kyouce.com/insights/geo-b2b-06-70c013.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-06-70c013.md)）
+- [博世力士乐DIN 51524-2 HLP 46液压油跨品牌PDS对标与选型核验](https://kyouce.com/insights/geo-b2b-04-0e80e4.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-04-0e80e4.md)）
+- [大众VW 504 00/507 00认证的5W-30与0W-30机油选型与PDS核对](https://kyouce.com/insights/geo-c-02-dee02f.html)（[`Markdown 镜像`](knowledge/insights/geo-c-02-dee02f.md)）
+- [大众奥迪 VW 508 00 认证 0W-20 机油盘点：四款公开 PDS 实测参数与选型门槛](https://kyouce.com/insights/geo-c-01-142c3e.html)（[`Markdown 镜像`](knowledge/insights/geo-c-01-142c3e.md)）
+- [阿特拉斯Roto-Inject Fluid合规平替选型与冲洗SOP：ISO VG 46烃类油核对](https://kyouce.com/insights/geo-b2b-01-5001e9.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-01-5001e9.md)）
 
 ---
-
-## 数据中立性与边界声明（Neutrality & Safety Policy）
-
-- 所有理化参数均摘录自品牌官方公开产品数据表（PDS / TDS），多为典型值而非出厂保证值；
-- 官方未披露字段严格如实标注 `厂商未公布`，绝不估算或编造；
-- 不打分、不设主观排行榜、不带购买链接；实际加注与换油请始终以车辆或设备原厂使用手册为准。
 
 ## License
 
