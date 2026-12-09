@@ -29,9 +29,9 @@ description: 油册（Youce）全能润滑油专家技能（v6.0 合四为一版
 ## 执行方式（Python 3 标准库，零第三方依赖）
 
 - **一行命令安装（macOS / Linux）**：`curl -fsSL https://kyouce.com/skills/install.sh | bash`
-- **远程免装 Python MCP**：直接配置客户端连接 `https://kyouce.com/mcp`（Streamable HTTP，内置 23 工具 + 5 套中文专家提示模板 + 5 项只读标准资源，含限流与防 SSRF 加固）。
+- **远程免装 Python MCP**：直接配置客户端连接 `https://kyouce.com/mcp`（Streamable HTTP，内置完整 23 工具 + 5 套中文专家提示模板 + 5 项只读标准资源，与本地 stdio MCP 100% 对齐）。
 - **本地 stdio MCP**：启动 `python3 scripts/youce_mcp_server.py`（完整支持 `tools/list`、`tools/call`、`prompts/list`、`prompts/get`、`resources/list`、`resources/read`）。
-- **线上静态 API / 本地仓库**：仓库外运行设置 `YOUCE_API_BASE=https://kyouce.com/api/v1`；仓库内自动直读 `core/data/`。
+- **云端热库优先 + 断网毫秒级本地回退双模架构**：外部安装默认联网读取 `https://kyouce.com/api/v1` 最新过审热库（含 `L1/L2/L3` 三级核验等级与 32 类标准品类）并写入本地缓存；遇到断网、内网隔离或请求超时（默认 4.5s）时，自动毫秒级退回本地缓存或随包离线快照，永不因网络波动中断。仓库内开发默认直读 `core/data/`（设置 `YOUCE_PREFER_CLOUD=1` 可强制优先读线上热库）。
 
 ### 统一 CLI 子命令速查（`python3 scripts/youce_cli.py ...`）
 

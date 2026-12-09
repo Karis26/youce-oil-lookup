@@ -452,7 +452,13 @@ _STOP_BIGRAMS = {"用什", "什么", "么油", "选型", "指南", "推荐", "�
 # ---------------------------------------------------------------------------
 class YouceData:
     def __init__(self, api_base: str = "", site_base: str = "") -> None:
-        self.api_base = (api_base or DEFAULT_PUBLIC_API_BASE or "").strip().rstrip("/")
+        has_local = (LOCAL_DATA_DIR / "oils.catalog.json").exists()
+        prefer_cloud = os.environ.get("YOUCE_PREFER_CLOUD", "").strip() in ("1", "true", "yes")
+        eff_base = (api_base or DEFAULT_PUBLIC_API_BASE or "").strip()
+        if not eff_base and (prefer_cloud or not has_local):
+            eff_base = "https://kyouce.com/api/v1"
+        self.api_base = eff_base.rstrip("/")
+        self.has_local = has_local
         self.is_remote = bool(self.api_base)
         env_site = os.environ.get("YOUCE_SITE_BASE", "").strip().rstrip("/")
         if site_base:
@@ -463,10 +469,9 @@ class YouceData:
             self.site_base = self.api_base[: -len("/api/v1")]
         else:
             self.site_base = DEFAULT_SITE_BASE
-        if not self.is_remote and not (LOCAL_DATA_DIR / "oils.catalog.json").exists():
+        if not self.is_remote and not self.has_local:
             raise SystemExit(
-                "未配置线上接口地址且当前目录不含本地数据。请设置环境变量 YOUCE_API_BASE=https://kyouce.com/api/v1 "
-                "或使用 --api-base 参数。"
+                "未检测到本地数据且无法初始化云端接口。请设置 YOUCE_API_BASE=https://kyouce.com/api/v1。"
             )
         self._guides: list[dict[str, Any]] | None = None
         self._catalog: list[dict[str, Any]] | None = None
@@ -474,27 +479,34 @@ class YouceData:
 
     def _fetch(self, rel: str) -> Any:
         url = f"{self.api_base}/{rel}"
-        req = urllib.request.Request(url, headers={"User-Agent": "youce-skill/4.0", "Accept": "application/json"})
+        timeout_s = float(os.environ.get("YOUCE_HTTP_TIMEOUT", "4.5") or "4.5")
+        req = urllib.request.Request(url, headers={"User-Agent": "youce-skill/6.0", "Accept": "application/json"})
         ctx = ssl.create_default_context()
-        with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:  # noqa: S310 (public read-only API)
-            return json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s, context=ctx) as resp:  # noqa: S310
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            if self.has_local:
+                self.is_remote = False
+                return None
+            raise
 
     @property
     def guides(self) -> list[dict[str, Any]]:
         if self._guides is None:
-            if self.is_remote:
-                data = self._fetch("equipment.index.json")
+            data = self._fetch("equipment.index.json") if self.is_remote else None
+            if data is not None:
                 self._guides = list(data.get("items") or data.get("guides") or [])
             else:
-                data = json.loads((LOCAL_DATA_DIR / "equipment_guides.json").read_text(encoding="utf-8"))
-                self._guides = list(data.get("guides") or [])
+                local_g = json.loads((LOCAL_DATA_DIR / "equipment_guides.json").read_text(encoding="utf-8"))
+                self._guides = list(local_g.get("guides") or [])
         return self._guides
 
     @property
     def catalog(self) -> list[dict[str, Any]]:
         if self._catalog is None:
-            if self.is_remote:
-                data = self._fetch("catalog.index.json")
+            data = self._fetch("catalog.index.json") if self.is_remote else None
+            if data is not None:
                 rows = list(data.get("items") or [])
             else:
                 rows = json.loads((LOCAL_DATA_DIR / "oils.catalog.json").read_text(encoding="utf-8"))

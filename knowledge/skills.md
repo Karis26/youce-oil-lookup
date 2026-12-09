@@ -17,5 +17,5 @@
 - `youce://benchmarks/viscosity`（跨品牌 SAE / ISO VG 粘度实测中位数基准）
 - `youce://dictionary/colloquial-cn`（中国汽修与工厂润滑油俗称→标准映射词典）
 - `youce://compatibility/matrix-6x6`（6×6 润滑脂稠化剂 + 基础油混油相容矩阵）
-- `youce://catalog/brands-overview`（13 大品牌 2884 款收录与原表核验总览）
+- `youce://catalog/brands-overview`（13 大品牌 2919 款收录与原表核验总览）
 - `youce://standards/industrial-vs-automotive`（车用与工业独立参数体系与红线速查）

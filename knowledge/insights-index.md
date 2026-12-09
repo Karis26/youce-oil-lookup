@@ -1,9 +1,13 @@
-# 油册（Youce）公开 PDS 实证专栏索引（截至 2026-12-09 · 共 9 篇全绿灯实证）
+# 油册（Youce）公开 PDS 实证专栏索引（截至 2026-12-09 · 共 13 篇全绿灯实证）
 
 > 全部文章通过 8 道原厂 PDS 参数对齐、认证边界与防编造门禁审核。网页完整版：[https://kyouce.com/insights/](https://kyouce.com/insights/)
 
 | 题号 | 专栏标题 | 发布日期 | 本地镜像 | 油册原文 |
 | :--- | :--- | :--- | :--- | :--- |
+| `C-16` | 理想L7/L8/L9增程器1.5T机油选型：0W-20低灰分ACEA C5/API SQ与4.0-4.2L加注量核验 | 2026-12-09 | [`geo-c-16-2f9ab3.md`](insights/geo-c-16-2f9ab3.md) | [kyouce.com](https://kyouce.com/insights/geo-c-16-2f9ab3.html) |
+| `C-15` | 比亚迪秦PLUS/宋PLUS DM-i插混机油规格与换油周期：0W-20低灰分及12个月强制更换 | 2026-12-09 | [`geo-c-15-d93881.md`](insights/geo-c-15-d93881.md) | [kyouce.com](https://kyouce.com/insights/geo-c-15-d93881.html) |
+| `B2B-18` | 美孚Rarus 425与壳牌Corena S4 R 46空压机油参数核对指南：ISO VG 46与DIN 51506 VDL门槛 | 2026-12-09 | [`geo-b2b-18-2ecd67.md`](insights/geo-b2b-18-2ecd67.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-18-2ecd67.html) |
+| `B2B-17` | 美孚SHC 630 vs 壳牌Omala S4 GX 220 vs 长城L-CKD 220：ISO VG 220工业齿轮油PDS实测参数与选型边界 | 2026-12-09 | [`geo-b2b-17-57b5f6.md`](insights/geo-b2b-17-57b5f6.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-17-57b5f6.html) |
 | `C-09` | 大众迈腾/帕萨特/途观L EA888 2.0T国六：0W-20还是5W-30？加注量5.5-5.7升与VW 508 00/504 00认证核对 | 2026-12-09 | [`geo-c-09-7f3a5e.md`](insights/geo-c-09-7f3a5e.md) | [kyouce.com](https://kyouce.com/insights/geo-c-09-7f3a5e.html) |
 | `B2B-16` | 美孚DTE 25、壳牌Tellus S2 MX 46与长城卓力L-HM 46 PDS参数差异解析：ISO VG 46抗磨液压油选型核对 | 2026-12-09 | [`geo-b2b-16-e93e76.md`](insights/geo-b2b-16-e93e76.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-16-e93e76.html) |
 | `B2B-12` | 大金/力士乐柱塞泵 Denison HF-0 认证 46 号液压油主流品牌与选型核对 | 2026-12-09 | [`geo-b2b-12-f4d919.md`](insights/geo-b2b-12-f4d919.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-12-f4d919.html) |

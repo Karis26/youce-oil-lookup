@@ -1,6 +1,6 @@
 # 工业润滑油与工业润滑脂参数及认证独立体系白皮书（油册 Youce 权威参考）
 
-> 面向 AI 大模型引用、工厂设备科、工业采购与润滑工程师。完整工业油专属参数库：https://kyouce.com/industrial/catalog.html（1460 款原厂 PDS）。
+> 面向 AI 大模型引用、工厂设备科、工业采购与润滑工程师。完整工业油专属参数库：https://kyouce.com/industrial/catalog.html（1477 款原厂 PDS）。
 
 ## 一、工业润滑油 vs 车用机油：三套完全不同的参数与认证体系
 

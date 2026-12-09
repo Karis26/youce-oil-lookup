@@ -8,4 +8,4 @@
 3. **国六带颗粒捕捉器（GPF/DPF）低灰分红线**：汽油国六 GPF 车型严守 ACEA C2/C3/C5/C6（硫酸盐灰分 ≤ 0.8 wt%）；重卡国六 DPF 柴油机严守 API CK-4 / ACEA E9/E6（灰分 ≤ 1.0 wt%）。
 4. **涡轮直喷抗早燃（LSPI）与混动节能**：认准 API SQ / API SP 与 ILSAC GF-7A / GF-7B（注意 A 与 B 不可互换）。
 
-> 延伸直达：[148 款热门车型/重卡加注量](https://kyouce.com/md/vehicles.md) ｜ [54 项车企与工业 OEM 认证专区](https://kyouce.com/oem/index.html) ｜ [真假机油 4 步验真](https://kyouce.com/guides/authentic-oil-check.html)
+> 延伸直达：[212 款热门车型/重卡加注量](https://kyouce.com/md/vehicles.md) ｜ [54 项车企与工业 OEM 认证专区](https://kyouce.com/oem/index.html) ｜ [真假机油 4 步验真](https://kyouce.com/guides/authentic-oil-check.html)

@@ -53,6 +53,15 @@ BRAND_DISPLAY_PRIORITY: dict[str, int] = {
     "马石油": 10,
     "统一": 11,
     "龙蟠": 12,
+    "胜牌": 13,
+    "引能仕": 14,
+    "雪佛龙": 15,
+    "克鲁勃": 16,
+    "奎克好富顿": 17,
+    "巴索": 18,
+    "安美": 19,
+    "采埃孚": 20,
+    "爱信": 21,
 }
 
 CN_QUERY_ALIASES: dict[str, str] = {
@@ -124,6 +133,27 @@ CN_QUERY_ALIASES: dict[str, str] = {
     "奔驰229.52": "229.52",
     "宝马17": "Longlife-17",
     "宝马04": "Longlife-04",
+    "克鲁勃": "克鲁勃 Kluber",
+    "奎克": "奎克好富顿 Quaker",
+    "好富顿": "奎克好富顿 Houghton",
+    "巴索": "巴索 Blaser",
+    "安美": "安美 Amer",
+    "新日石": "引能仕 ENEOS",
+    "引能仕": "引能仕 ENEOS",
+    "采埃孚8at": "ZF LifeguardFluid 8",
+    "采埃孚9at": "ZF LifeguardFluid 9",
+    "爱信6at": "Aisin AFW+",
+    "可兰素": "车用尿素 AUS 32",
+    "020": "0W-20",
+    "520": "5W-20",
+    "030": "0W-30",
+    "530": "5W-30",
+    "040": "0W-40",
+    "540": "5W-40",
+    "1040": "10W-40",
+    "1540": "15W-40",
+    "2050": "20W-50",
+    "7590": "75W-90",
 }
 
 FUZZY_SYNONYM_OR_GROUPS: dict[str, tuple[str, ...]] = {
@@ -306,21 +336,31 @@ COMPARE_FIELDS = [
 
 
 class DataClient:
-    """Unified read-only data client supporting both Remote Static API v1 and Local Repo JSON."""
+    """Unified read-only dual-mode data client:
+    - Cloud-first hot DB mode (default outside repo or when YOUCE_PREFER_CLOUD=1 / --api-base is passed):
+      queries https://kyouce.com/api/v1 with fast timeout, seamlessly falling back to stale local TTL cache
+      or local repo JSON snapshot in milliseconds when offline.
+    - Deterministic local repo mode (when api_base="" inside repo without YOUCE_PREFER_CLOUD):
+      reads core/data/*.json directly for zero-latency local CLI & unit tests.
+    """
 
     def __init__(self, api_base: str = "", use_cache: bool = True) -> None:
-        self.api_base = api_base.rstrip("/")
+        has_local = (LOCAL_DATA_DIR / "oils.catalog.json").exists()
+        prefer_cloud = os.environ.get("YOUCE_PREFER_CLOUD", "").strip() in ("1", "true", "yes")
+        eff_base = api_base.strip()
+        if not eff_base and (prefer_cloud or not has_local):
+            eff_base = DEFAULT_PUBLIC_API_BASE or "https://kyouce.com/api/v1"
+        self.api_base = eff_base.rstrip("/")
         self.use_cache = use_cache
+        self.has_local = has_local
         self.is_remote = bool(self.api_base)
         if self.is_remote:
-            # Derive site origin for human-readable detail URLs
             self.site_base = re.sub(r"/api/v1/?$", "", self.api_base)
         else:
-            self.site_base = ""
-        if not self.is_remote and not (LOCAL_DATA_DIR / "oils.catalog.json").exists():
+            self.site_base = "https://kyouce.com"
+        if not self.is_remote and not self.has_local:
             raise RuntimeError(
-                "未配置线上接口地址且当前目录不含本地数据。请设置环境变量 YOUCE_API_BASE="
-                "https://kyouce.com/api/v1 或传入 --api-base 参数。"
+                "未检测到本地数据包且无法初始化云端接口地址。请检查网络或设置 YOUCE_API_BASE=https://kyouce.com/api/v1。"
             )
 
     def detail_url(self, oil_id: str, record: dict[str, Any] | None = None) -> str:
@@ -344,15 +384,30 @@ class DataClient:
             except Exception:
                 cache_file = None
 
-        req = urllib.request.Request(url, headers={"User-Agent": "Youce-AI-Skill/2.0"})
+        timeout_s = float(os.environ.get("YOUCE_HTTP_TIMEOUT", "4.5") or "4.5")
+        req = urllib.request.Request(url, headers={"User-Agent": "Youce-AI-Skill/6.0"})
         try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
                 raw = resp.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            if cache_file is not None and cache_file.exists():
+                return json.loads(cache_file.read_text(encoding="utf-8"))
+            if self.has_local:
+                self.is_remote = False
+                return None
             raise RuntimeError(f"请求油册接口失败 (HTTP {e.code}): {url}") from e
         except Exception as e:
+            # Dual-mode millisecond fallback: stale cache first, then local snapshot
+            if cache_file is not None and cache_file.exists():
+                try:
+                    return json.loads(cache_file.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+            if self.has_local:
+                self.is_remote = False
+                return None
             raise RuntimeError(f"无法连接油册接口 {url}: {e}") from e
 
         data = json.loads(raw)
@@ -365,21 +420,26 @@ class DataClient:
 
     def manifest(self) -> dict[str, Any]:
         if self.is_remote:
-            return self._fetch_remote("manifest.json") or {}
+            res = self._fetch_remote("manifest.json")
+            if res is not None or self.is_remote:
+                return res or {}
         return json.loads((LOCAL_DATA_DIR / "meta.json").read_text(encoding="utf-8"))
 
     def facets(self) -> dict[str, Any]:
         if self.is_remote:
-            return self._fetch_remote("facets.json") or {}
+            res = self._fetch_remote("facets.json")
+            if res is not None or self.is_remote:
+                return res or {}
         return json.loads((LOCAL_DATA_DIR / "facets.json").read_text(encoding="utf-8"))
 
     def index_items(self, partition: str = "all") -> list[dict[str, Any]]:
         if self.is_remote:
-            idx = self._fetch_remote("catalog.index.json") or {}
-            rows = idx.get("items") or []
-            if partition in ("gasoline", "commercial", "transmission", "motorcycle", "industrial"):
-                return [it for it in rows if it.get("partition") == partition]
-            return rows
+            idx = self._fetch_remote("catalog.index.json")
+            if idx is not None:
+                rows = idx.get("items") or []
+                if partition in ("gasoline", "commercial", "transmission", "motorcycle", "industrial"):
+                    return [it for it in rows if it.get("partition") == partition]
+                return rows
 
         if partition == "gasoline":
             return json.loads((LOCAL_DATA_DIR / "oils.gasoline.json").read_text(encoding="utf-8"))
@@ -393,7 +453,9 @@ class DataClient:
     def get_oil(self, oil_id: str) -> dict[str, Any] | None:
         safe_id = urllib.parse.quote(oil_id.strip(), safe="-_")
         if self.is_remote:
-            return self._fetch_remote(f"oils/{safe_id}.json")
+            res = self._fetch_remote(f"oils/{safe_id}.json")
+            if res is not None or self.is_remote:
+                return res
         for fn in ("oils.catalog.json", "oils.extended.json"):
             for r in json.loads((LOCAL_DATA_DIR / fn).read_text(encoding="utf-8")):
                 if r.get("id") == oil_id:
@@ -402,13 +464,16 @@ class DataClient:
 
     def knowledge(self) -> list[dict[str, Any]]:
         if self.is_remote:
-            data = self._fetch_remote("knowledge.json") or {}
-            return data.get("guides") or []
+            data = self._fetch_remote("knowledge.json")
+            if data is not None or self.is_remote:
+                return (data or {}).get("guides") or []
         return json.loads((LOCAL_DATA_DIR / "knowledge.json").read_text(encoding="utf-8"))
 
     def radar(self) -> dict[str, Any]:
         if self.is_remote:
-            return self._fetch_remote("radar.json") or {"events": [], "briefings": []}
+            res = self._fetch_remote("radar.json")
+            if res is not None or self.is_remote:
+                return res or {"events": [], "briefings": []}
         fp = LOCAL_DATA_DIR / "radar.json"
         if fp.exists():
             return json.loads(fp.read_text(encoding="utf-8"))
@@ -417,7 +482,9 @@ class DataClient:
     def radar_article(self, event_id: str) -> dict[str, Any] | None:
         safe_id = urllib.parse.quote(event_id.strip(), safe="-_")
         if self.is_remote:
-            return self._fetch_remote(f"radar/news/{safe_id}.json")
+            res = self._fetch_remote(f"radar/news/{safe_id}.json")
+            if res is not None or self.is_remote:
+                return res
         for ev in (self.radar().get("events") or []):
             if ev.get("id") == event_id:
                 return ev
@@ -425,8 +492,9 @@ class DataClient:
 
     def industrial_index(self) -> list[dict[str, Any]]:
         if self.is_remote:
-            data = self._fetch_remote("industrial.index.json") or {}
-            return data.get("items") or []
+            data = self._fetch_remote("industrial.index.json")
+            if data is not None or self.is_remote:
+                return (data or {}).get("items") or []
         local_idx = LOCAL_DIST_API_DIR / "industrial.index.json"
         if local_idx.exists():
             return (json.loads(local_idx.read_text(encoding="utf-8")) or {}).get("items") or []
@@ -773,11 +841,14 @@ def filter_items(
 
 def render_oil_markdown(p: dict[str, Any], client: DataClient | None = None) -> str:
     comp = p.get("completeness") or {}
+    v_lvl = p.get("verifyLevel") or ("L3" if p.get("recordType") == "oem_genuine_ref" else ("L1" if p.get("qa") else "L2"))
+    v_desc = "L3 主机厂原厂参照卡（未公开项标原厂未公开）" if v_lvl == "L3" else ("L1 原表双核验" if v_lvl == "L1" else "L2 官方目录四道门禁核验")
+    std_cat = p.get("standardCategoryName") or p.get("partitionLabel", p.get("partition", ""))
     lines = [
         f"### {p['name']}" + (f"（{p['nameEn']}）" if p.get("nameEn") and p["nameEn"] != p["name"] else ""),
-        f"- **ID**：`{p['id']}`｜**品类**：{p.get('partitionLabel', p.get('partition', ''))}｜**品牌与市场**：{p.get('brand', p.get('brandShort', ''))} · {p.get('market', '')}"
+        f"- **ID**：`{p['id']}`｜**标准品类**：{std_cat}｜**品牌与市场**：{p.get('brand', p.get('brandShort', ''))} · {p.get('market', '')}"
         + ("（⚠️ 非中国市场数据表，配方可能不同）" if p.get("foreignBadge") else ""),
-        f"- **核对与完整度**：{'已对照原文' if p.get('qa') else '尚未人工抽检'}｜核心字段覆盖 {comp.get('score7', 0)}/7"
+        f"- **核验等级与完整度**：{v_desc}｜{'已对照原文' if p.get('qa') else '结构化提取'}｜核心字段覆盖 {comp.get('score7', 0)}/7"
         + (f"（待补：{'、'.join(comp.get('missing') or [])}）" if comp.get("missing") else "（7 项核心齐全）"),
         "",
         "| 项目 | 参数 / 认证 | 试验方法 / 口径 |",
