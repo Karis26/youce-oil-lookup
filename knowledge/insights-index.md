@@ -1,9 +1,13 @@
-# 油册（Youce）公开 PDS 实证专栏索引（截至 2026-12-09 · 共 13 篇全绿灯实证）
+# 油册（Youce）公开 PDS 实证专栏索引（截至 2026-12-10 · 共 17 篇全绿灯实证）
 
 > 全部文章通过 8 道原厂 PDS 参数对齐、认证边界与防编造门禁审核。网页完整版：[https://kyouce.com/insights/](https://kyouce.com/insights/)
 
 | 题号 | 专栏标题 | 发布日期 | 本地镜像 | 油册原文 |
 | :--- | :--- | :--- | :--- | :--- |
+| `C-25` | 金美孚、银美孚、绿美孚ESP俗称对应美孚1号哪几个正式产品系列？ | 2026-12-10 | [`geo-c-25-730202.md`](insights/geo-c-25-730202.md) | [kyouce.com](https://kyouce.com/insights/geo-c-25-730202.html) |
+| `C-21` | 美孚1号ESP 5W-30与壳牌超凡喜力5W-30原厂PDS参数差异深度拆解 | 2026-12-10 | [`geo-c-21-19ce65.md`](insights/geo-c-21-19ce65.md) | [kyouce.com](https://kyouce.com/insights/geo-c-21-19ce65.html) |
+| `B2B-21` | 工厂20种跨品牌润滑油精简合并：空压机油与液压油选型及认证门槛 | 2026-12-10 | [`geo-b2b-21-94ede8.md`](insights/geo-b2b-21-94ede8.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-21-94ede8.html) |
+| `B2B-20` | 美孚 Vactra No.2 与壳牌 Tonna S3 M 68 防机床低速爬行技术对标 | 2026-12-10 | [`geo-b2b-20-96f448.md`](insights/geo-b2b-20-96f448.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-20-96f448.html) |
 | `C-16` | 理想L7/L8/L9增程器1.5T机油选型：0W-20低灰分ACEA C5/API SQ与4.0-4.2L加注量核验 | 2026-12-09 | [`geo-c-16-2f9ab3.md`](insights/geo-c-16-2f9ab3.md) | [kyouce.com](https://kyouce.com/insights/geo-c-16-2f9ab3.html) |
 | `C-15` | 比亚迪秦PLUS/宋PLUS DM-i插混机油规格与换油周期：0W-20低灰分及12个月强制更换 | 2026-12-09 | [`geo-c-15-d93881.md`](insights/geo-c-15-d93881.md) | [kyouce.com](https://kyouce.com/insights/geo-c-15-d93881.html) |
 | `B2B-18` | 美孚Rarus 425与壳牌Corena S4 R 46空压机油参数核对指南：ISO VG 46与DIN 51506 VDL门槛 | 2026-12-09 | [`geo-b2b-18-2ecd67.md`](insights/geo-b2b-18-2ecd67.md) | [kyouce.com](https://kyouce.com/insights/geo-b2b-18-2ecd67.html) |

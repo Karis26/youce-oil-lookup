@@ -6,7 +6,7 @@
 [![LLMs.txt](https://img.shields.io/badge/AI_Manifest-llms.txt-6366F1)](https://kyouce.com/llms.txt)
 [![RSS Feed](https://img.shields.io/badge/RSS_Feed-feed.xml-EA580C)](https://kyouce.com/feed.xml)
 
-**油册（Youce — [https://kyouce.com](https://kyouce.com)）** 是一个独立、中立的全品类润滑油原厂公开产品数据表（PDS / TDS）参数数据库与工程选型工具库（最近自动同步：2026-12-09）。
+**油册（Youce — [https://kyouce.com](https://kyouce.com)）** 是一个独立、中立的全品类润滑油原厂公开产品数据表（PDS / TDS）参数数据库与工程选型工具库（最近自动同步：2026-12-10）。
 本仓库同时提供 **零依赖 AI Agent Skill / MCP Server 工具包** 与 **同步更新的公开 Markdown 知识镜像（`knowledge/`）**，供 **Claude Code、Codex、Cursor、OpenClaw、ChatGPT、Perplexity、DeepSeek、豆包、Kimi、腾讯元宝、扣子 Coze、Dify** 直接查询 **13 大主流品牌 2,919 款车用与工业润滑油（含工业油与脂 1,477 款）** 的 14 项公开理化指标与主机厂官方认证。
 
 > **English Summary**: Official zero-dependency AI Agent Skill, Streamable HTTP MCP Server (`https://kyouce.com/mcp`), OpenAPI 3.0 spec, and continuously synced Markdown knowledge mirror for **Youce ([https://kyouce.com](https://kyouce.com))** — an independent, neutral public Product Data Sheet (PDS/TDS) database covering **2,919 automotive & industrial lubricants across 37 major brands**, strictly separating official OEM Approvals from "Meets/Recommended" claims.
@@ -53,7 +53,7 @@ python3 scripts/youce_mcp_server.py
 ## 开放知识镜像导航（供大模型与工程师直读）
 
 - **AI 总导航清单**：[`knowledge/llms.txt`](knowledge/llms.txt) ｜ 线上实时版：[https://kyouce.com/llms.txt](https://kyouce.com/llms.txt)
-- **全绿灯 PDS 实证专栏索引（13 篇）**：[`knowledge/insights-index.md`](knowledge/insights-index.md) ｜ [https://kyouce.com/insights/](https://kyouce.com/insights/)
+- **全绿灯 PDS 实证专栏索引（17 篇）**：[`knowledge/insights-index.md`](knowledge/insights-index.md) ｜ [https://kyouce.com/insights/](https://kyouce.com/insights/)
 - **70 篇进口工业 OEM 原厂油合规平替**：[`knowledge/oem-equivalents.md`](knowledge/oem-equivalents.md) ｜ [https://kyouce.com/enterprise/oem-equivalent/](https://kyouce.com/enterprise/oem-equivalent/)
 - **工业润滑油与润滑脂独立体系白皮书**：[`knowledge/industrial-standards.md`](knowledge/industrial-standards.md) ｜ [https://kyouce.com/industrial/](https://kyouce.com/industrial/)
 - **车用 SAE/API/ACEA/OEM 认证速查**：[`knowledge/automotive-guide.md`](knowledge/automotive-guide.md) ｜ [https://kyouce.com/automotive/](https://kyouce.com/automotive/)
@@ -63,6 +63,10 @@ python3 scripts/youce_mcp_server.py
 - **4 小时润滑油行业雷达最新简报**：[`knowledge/radar-latest.md`](knowledge/radar-latest.md) ｜ [https://kyouce.com/radar.html](https://kyouce.com/radar.html)
 
 ### 最新实证专栏精选
+- [金美孚、银美孚、绿美孚ESP俗称对应美孚1号哪几个正式产品系列？](https://kyouce.com/insights/geo-c-25-730202.html)（[`Markdown 镜像`](knowledge/insights/geo-c-25-730202.md)）
+- [美孚1号ESP 5W-30与壳牌超凡喜力5W-30原厂PDS参数差异深度拆解](https://kyouce.com/insights/geo-c-21-19ce65.html)（[`Markdown 镜像`](knowledge/insights/geo-c-21-19ce65.md)）
+- [工厂20种跨品牌润滑油精简合并：空压机油与液压油选型及认证门槛](https://kyouce.com/insights/geo-b2b-21-94ede8.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-21-94ede8.md)）
+- [美孚 Vactra No.2 与壳牌 Tonna S3 M 68 防机床低速爬行技术对标](https://kyouce.com/insights/geo-b2b-20-96f448.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-20-96f448.md)）
 - [理想L7/L8/L9增程器1.5T机油选型：0W-20低灰分ACEA C5/API SQ与4.0-4.2L加注量核验](https://kyouce.com/insights/geo-c-16-2f9ab3.html)（[`Markdown 镜像`](knowledge/insights/geo-c-16-2f9ab3.md)）
 - [比亚迪秦PLUS/宋PLUS DM-i插混机油规格与换油周期：0W-20低灰分及12个月强制更换](https://kyouce.com/insights/geo-c-15-d93881.html)（[`Markdown 镜像`](knowledge/insights/geo-c-15-d93881.md)）
 - [美孚Rarus 425与壳牌Corena S4 R 46空压机油参数核对指南：ISO VG 46与DIN 51506 VDL门槛](https://kyouce.com/insights/geo-b2b-18-2ecd67.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-18-2ecd67.md)）
@@ -71,10 +75,6 @@ python3 scripts/youce_mcp_server.py
 - [美孚DTE 25、壳牌Tellus S2 MX 46与长城卓力L-HM 46 PDS参数差异解析：ISO VG 46抗磨液压油选型核对](https://kyouce.com/insights/geo-b2b-16-e93e76.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-16-e93e76.md)）
 - [大金/力士乐柱塞泵 Denison HF-0 认证 46 号液压油主流品牌与选型核对](https://kyouce.com/insights/geo-b2b-12-f4d919.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-12-f4d919.md)）
 - [英格索兰Ultra Coolant过保后PAG空压机油合规平替与换油红线](https://kyouce.com/insights/geo-b2b-02-542834.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-02-542834.md)）
-- [弗兰德Flender认证ISO VG 320工业齿轮油公开参数库选型与平替核对](https://kyouce.com/insights/geo-b2b-06-70c013.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-06-70c013.md)）
-- [博世力士乐DIN 51524-2 HLP 46液压油跨品牌PDS对标与选型核验](https://kyouce.com/insights/geo-b2b-04-0e80e4.html)（[`Markdown 镜像`](knowledge/insights/geo-b2b-04-0e80e4.md)）
-- [大众VW 504 00/507 00认证的5W-30与0W-30机油选型与PDS核对](https://kyouce.com/insights/geo-c-02-dee02f.html)（[`Markdown 镜像`](knowledge/insights/geo-c-02-dee02f.md)）
-- [大众奥迪 VW 508 00 认证 0W-20 机油盘点：四款公开 PDS 实测参数与选型门槛](https://kyouce.com/insights/geo-c-01-142c3e.html)（[`Markdown 镜像`](knowledge/insights/geo-c-01-142c3e.md)）
 
 ---
 
